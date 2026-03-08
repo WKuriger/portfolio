@@ -24,6 +24,16 @@ export const portfolio = {
   // One-line title shown in the browser tab.
   siteTitle: 'Winston Kuriger — Finance Professional & Aspiring CPA',
 
+  // ----------------------------------------------------------
+  // RESUME
+  //
+  // TODO: Drop your resume PDF into the /public folder named
+  //       exactly 'resume.pdf' to activate the download button.
+  //       The button appears automatically — no code changes needed.
+  //       Path here must match the filename you use in /public.
+  // ----------------------------------------------------------
+  resume: '/resume.pdf' as string | null,
+
 
   // ----------------------------------------------------------
   // CONTACT & SOCIAL

@@ -3,6 +3,69 @@
 import { useEffect, useState } from 'react';
 import { portfolio } from '../../portfolio.config';
 
+// ── Download icon ──────────────────────────────────────────────────────
+const DownloadIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+    <path d="M10.75 2.75a.75.75 0 0 0-1.5 0v8.614L6.295 8.235a.75.75 0 1 0-1.09 1.03l4.25 4.5a.75.75 0 0 0 1.09 0l4.25-4.5a.75.75 0 1 0-1.09-1.03l-2.955 3.129V2.75Z" />
+    <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
+  </svg>
+);
+
+// ── Resume download button — auto-detects whether the PDF exists ───────
+function DownloadResumeButton({ path }: { path: string }) {
+  // null = still checking, true = file found, false = not yet uploaded
+  const [available, setAvailable] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    fetch(path, { method: 'HEAD' })
+      .then((res) => setAvailable(res.ok))
+      .catch(() => setAvailable(false));
+  }, [path]);
+
+  // File confirmed present — render a real download link
+  if (available === true) {
+    return (
+      <a
+        href={path}
+        download
+        className="btn-ghost text-base px-8 py-4 inline-flex items-center gap-2"
+      >
+        <DownloadIcon />
+        Download Resume
+      </a>
+    );
+  }
+
+  // Not yet uploaded (or still checking) — show disabled button with tooltip
+  return (
+    <div className="relative group">
+      <button
+        disabled
+        aria-describedby="resume-tooltip"
+        className="btn-ghost text-base px-8 py-4 inline-flex items-center gap-2 opacity-60 cursor-default select-none"
+      >
+        <DownloadIcon />
+        Download Resume
+      </button>
+      {/* Tooltip */}
+      <div
+        id="resume-tooltip"
+        role="tooltip"
+        className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5
+                   px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap
+                   bg-zinc-800 dark:bg-zinc-700 text-zinc-100
+                   opacity-0 translate-y-1
+                   group-hover:opacity-100 group-hover:translate-y-0
+                   transition-all duration-200"
+      >
+        Coming Soon
+        {/* Tooltip arrow */}
+        <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-zinc-800 dark:border-t-zinc-700" />
+      </div>
+    </div>
+  );
+}
+
 const GitHubIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6">
     <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -26,7 +89,7 @@ export function Hero() {
   const [loaded, setLoaded] = useState(false);
   useEffect(() => { setLoaded(true); }, []);
 
-  const { name, tagline, subtitle, heroStatus, social, email } = portfolio;
+  const { name, tagline, subtitle, heroStatus, social, email, resume } = portfolio;
   const firstName = name.split(' ')[0];
 
   // Only render social icons for non-null URLs
@@ -98,6 +161,7 @@ export function Hero() {
               <path fillRule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clipRule="evenodd" />
             </svg>
           </a>
+          {resume && <DownloadResumeButton path={resume} />}
           <a href="#contact" className="btn-ghost text-base px-8 py-4">
             Get In Touch
           </a>

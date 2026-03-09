@@ -19,7 +19,7 @@ export const portfolio = {
   subtitle: 'Bridging sharp analytical thinking with real-world business execution — from mortgage origination and commercial real estate to accounting and business management.',
 
   // Short badge shown above your name (set to null to hide it).
-  heroStatus: 'Open to new opportunities' as string | null,
+  heroStatus: 'Always open to a great conversation' as string | null,
 
   // One-line title shown in the browser tab.
   siteTitle: 'Winston Kuriger — Finance Professional & Aspiring CPA',
@@ -123,7 +123,7 @@ export const portfolio = {
       degree:      'B.S. Business Administration',
       field:       'Finance & Real Estate',
       institution: 'The Ohio State University',
-      year:        '2019',
+      year:        '2020',
       status:      'completed' as 'completed' | 'in-progress',
     },
   ],
@@ -197,9 +197,9 @@ export const portfolio = {
       status: 'In Progress',
     },
     {
-      title: 'Marathon Performance Goals',
+      title: 'Improving Running Performance',
       description:
-        "With my first marathon behind me, the focus shifts to meaningful improvement. I'm targeting a sub-3:30 marathon finish and building a more structured, sustainable training approach around it.",
+        "Running is a relatively new chapter for me, and one I've taken to quickly. With my first full marathon now behind me, the focus shifts to meaningful improvement — I'm targeting a stronger half marathon finish later this year, then returning to the full in 2027 with a goal of going sub-3:30. Building a more structured, sustainable training approach around both.",
       link: null as string | null,
       status: 'In Progress',
     },
